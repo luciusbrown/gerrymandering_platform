@@ -212,20 +212,5 @@ The frontend and backend communicate via a well-defined JSON API. See individual
 - [Backend README](backend/README.md) - API endpoints, database schema
 - [Design Document](#design-principles) - Architecture and decisions
 
-## Contributing
 
-When making changes, ensure:
-1. Code follows project conventions
-2. Error cases are handled gracefully
-3. UI updates are responsive and accessible
-4. API contracts remain consistent between frontend/backend
 
-## Contact
-
-**Lead Engineer**: Lucius Brown
-
-For questions about the design or implementation, refer to the design document included in the project specification.
-
-## License
-
-This is a senior thesis project. Usage rights TBD.
