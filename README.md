@@ -2,10 +2,6 @@
 
 A comprehensive web application for exploring, analyzing, and voting on congressional districts to identify gerrymandering.
 
-**Status**: Proposed (Design Document Implementation)
-
-**Lead Engineer**: Lucius Brown
-
 ## Project Overview
 
 This platform provides three distinct user experiences:
