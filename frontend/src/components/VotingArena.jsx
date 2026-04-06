@@ -61,12 +61,12 @@ const VotingArena = () => {
   const currentMatchup = matchups[currentIndex]
 
   return (
-    <div className="min-h-full bg-gradient-to-br from-purple-50 to-pink-50 py-8 px-4">
-      <div className="max-w-6xl mx-auto">
-        <div className="mb-8 text-center">
-          <h1 className="text-4xl font-bold text-gray-900 mb-2">Voting Arena</h1>
-          <p className="text-lg text-gray-600">
-            Help us identify gerrymandering by comparing districts
+    <div className="min-h-full py-12 px-4 max-w-7xl mx-auto">
+      <div className="max-w-5xl mx-auto">
+        <div className="mb-12 text-center bg-white/70 backdrop-blur rounded-3xl p-8 border border-slate-200 shadow-sm">
+          <h1 className="text-5xl font-extrabold text-slate-900 mb-4 tracking-tight">Voting Arena</h1>
+          <p className="text-xl text-slate-600">
+            Help us train our models by comparing shapes directly
           </p>
         </div>
 
@@ -74,19 +74,19 @@ const VotingArena = () => {
 
         {currentMatchup && (
           <div>
-            <div className="mb-6">
-              <div className="bg-white rounded-lg shadow p-4 text-center">
-                <div className="flex justify-between items-center mb-2 px-2">
-                  <p className="text-sm font-medium text-gray-600">
+            <div className="mb-10">
+              <div className="bg-white/80 backdrop-blur border border-slate-200 rounded-2xl shadow-sm p-6 text-center">
+                <div className="flex justify-between items-center mb-4 px-2">
+                  <p className="text-lg font-bold text-slate-700">
                     Matchup {currentIndex + 1} of {matchups.length}
                   </p>
-                  <p className="text-sm font-bold text-gray-800">
-                    Score: <span className="text-green-600">{score.correct} Correct</span> | <span className="text-red-500">{score.incorrect} Incorrect</span>
+                  <p className="text-lg font-extrabold text-slate-900 bg-slate-100 px-4 py-1.5 rounded-full">
+                    Score: <span className="text-emerald-600">{score.correct} Correct</span> <span className="text-slate-300 mx-2">|</span> <span className="text-rose-500">{score.incorrect} Incorrect</span>
                   </p>
                 </div>
-                <div className="w-full bg-gray-200 rounded-full h-2 mt-2 overflow-hidden">
+                <div className="w-full bg-slate-100 rounded-full h-3 mt-2 overflow-hidden shadow-inner">
                   <div
-                    className="bg-purple-600 h-full transition-all"
+                    className="bg-gradient-to-r from-blue-500 to-indigo-600 h-full transition-all duration-500 ease-out"
                     style={{
                       width: `${((currentIndex) / matchups.length) * 100}%`,
                     }}
@@ -95,7 +95,7 @@ const VotingArena = () => {
               </div>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-8">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 mb-8">
               <DistrictCard
                 district={currentMatchup.district_a}
                 index="A"
@@ -138,42 +138,44 @@ const DistrictCard = ({ district, index, matchupId, onVote, disabled }) => {
   }
 
   return (
-    <div className="bg-white rounded-lg shadow-lg overflow-hidden">
-      <div className="relative bg-gray-200 h-64">
+    <div className="bg-white rounded-3xl shadow-sm border border-slate-200 overflow-hidden">
+      <div className="relative bg-slate-50 h-80">
         {district.image_url ? (
           <img
             src={district.image_url}
             alt={`District ${index}`}
-            className="w-full h-full object-contain p-2"
+            className="w-full h-full object-contain p-6 mix-blend-multiply opacity-90"
           />
         ) : (
-          <div className="w-full h-full flex items-center justify-center text-gray-400">
-            <span className="text-lg">District {index}</span>
+          <div className="w-full h-full flex items-center justify-center text-slate-400">
+            <span className="text-lg font-medium">District {index}</span>
           </div>
         )}
-        <div className="absolute top-4 left-4 bg-black bg-opacity-50 text-white px-3 py-1 rounded">
+        <div className="absolute top-6 left-6 bg-white border border-slate-200 text-slate-800 font-bold px-4 py-1.5 rounded-full shadow-sm">
           District {index}
         </div>
       </div>
 
-      <div className="p-6 space-y-4">
-        {district.state && (
-          <div>
-            <p className="text-sm text-gray-600">State</p>
-            <p className="text-lg font-semibold text-gray-900">
-              {district.state}
-            </p>
-          </div>
-        )}
+      <div className="p-8 space-y-4">
+        <div className="flex justify-between items-center">
+          {district.state && (
+            <div>
+              <p className="text-sm text-slate-500 font-semibold">State</p>
+              <p className="text-2xl font-extrabold text-slate-900">
+                {district.state}
+              </p>
+            </div>
+          )}
 
-        {district.district_number && (
-          <div>
-            <p className="text-sm text-gray-600">District Number</p>
-            <p className="text-lg font-semibold text-gray-900">
-              {district.district_number}
-            </p>
-          </div>
-        )}
+          {district.district_number && (
+            <div className="text-right">
+              <p className="text-sm text-slate-500 font-semibold">District</p>
+              <p className="text-2xl font-extrabold text-slate-900">
+                #{district.district_number}
+              </p>
+            </div>
+          )}
+        </div>
 
         <div className="border-t pt-4 space-y-2">
           <p className="text-sm font-semibold text-gray-700 mb-3">

@@ -63,6 +63,17 @@ export const submitVote = async (matchupId, districtId, userVote) => {
   }
 }
 
+export const getDistricts = async (params = {}) => {
+  try {
+    const query = new URLSearchParams(params).toString()
+    const url = query ? `/districts?${query}` : '/districts'
+    const response = await apiClient.get(url)
+    return response.data
+  } catch (error) {
+    throw error
+  }
+}
+
 export const getDistrict = async (districtId) => {
   try {
     const response = await apiClient.get(`/district/${districtId}`)
